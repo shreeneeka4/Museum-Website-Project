@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Full Collection | 30 Items</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #fdfcf9; }
+        .masonry-view { column-count: 4; column-gap: 15px; padding: 20px 50px; }
+        .m-card { display: inline-block; width: 100%; margin-bottom: 15px; }
+        .m-card img { width: 100%; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .serif { font-family: 'Playfair Display', serif; }
+        @media (max-width: 900px) { .masonry-view { column-count: 2; } }
+    </style>
+</head>
+<body>
+    <div class="p-4"><a href="prado.html" class="btn btn-dark rounded-pill">← Back</a></div>
+    <div class="container-fluid">
+        <h1 class="text-center mb-5 serif">Full Collection</h1>
+        <div id="gallery" class="masonry-view"></div>
+    </div>
+
+    <script>
+        const urls = [
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShNn3XoHsNy2MDkfVBCb8dYWwfbHxdMiUm8w&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJeECHCKIQgEUOLwHi5sQafkGrI2GmTqFYmg&s",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_oaM75CuZLpFQnXh1YpBQ3tQvaJNI9Cw3iA&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRL8pVr3_9ZHWLtQIhW0y8KZh9HymmYPyO01g&s",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5_HEV_YaR9n5IyZArOUiJ-QgrlFCHcw79jg&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSz39uzRCarCEorXKwqAfFq4tkk012uQG8pdA&s",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLFGYrYw7zsHKRFCYwrCHNd25d2_8vPwT2MA&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7G3-xzGhuu3kvG129JNu4Q1T3ZP653kHTKQ&s",
+           "https://elblodgeilabasmati.com/wp-content/uploads/2022/01/el-museo-del-prado-acoge-tornaviaje-arte-iberoamericano-en-espana-1.jpeg?w=1024","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSz3Xg9N9SKYNevqIV-0cnRLUyuY5XNft4e4A&s",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjRcxDkZNapNC1F8g8PGwMM6YDhoLf1_hXeA&s","https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2a/b6/bf/4a/caption.jpg?w=900&h=500&s=1",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbdtdkhz52fSGjdLNrU5GUpHC3GEfOIyRO_g&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkBS1hJ8Mow9tNbAKEA8QcgDUfwy0_nQyYvw&s",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrsNTfmUd5v4Ghxgmg2mW1KQPk4VsZfDUffQ&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQj2Ie2k8sfyImbQsBoK0553j408Jjf6LaNNg&s",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQ-ne8OMPbqZiMfL9FCywvN-n2P6rTyra6sA&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_j-U-CgNO0TlVFvBpjA-LgAImFKuI3-imTg&s",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAaGJ6qon5Q7-xCBNAt42ZjwMSNEpLR018uQ&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRx5WjwQYZ0NaCpouZmHCZgBnn3RJQ4rkkhA&s",
+           "https://media3.thrillophilia.com/filestore/zdgr7ft2l4s3l402ojqmgtl3n0a7_c0c610f9-656f-4c7e-bd25-c525dd73.jpg","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyY_zaqDkZw7szdVA7h3tNgMghgR4U2exARQ&s",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRu2-GHNzEog_403Etxn3o44jtduD2JSCyqDw&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzRIBnF3YPM-h_KJulRqcElRA5_YLtgoEjPg&s",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLSamuUu5-xl8m_Sj0VBKFc9yfwyybCkx6CQ&s","https://cdn-imgix.headout.com/media/images/1b265a30f22a4801efb7482b7d3c5179-3586-16.jpg?auto=compress%2Cformat&w=384&h=240&q=96&ar=16%3A10&crop=faces&fit=crop",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRw-X78rQ0PAP4yzIAsPSLvmis9udwXABogrw&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnCLxrtIH1udfPm1ZaZrOMButk9iX0QtpZSQ&s",
+           "https://media.tacdn.com/media/attractions-splice-spp-360x240/13/d9/e8/3d.jpg","https://vacatis.com/wp-content/uploads/2023/09/Bronze-Statue-of-Diego-Velazquez.webp",
+        ];
+        const container = document.getElementById('gallery');
+        urls.forEach(u => {
+            container.innerHTML += `<div class="m-card"><img src="${u}"></div>`;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Full Collection | 30 Items</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #fdfcf9; }
+        .masonry-view { column-count: 4; column-gap: 15px; padding: 20px 50px; }
+        .m-card { display: inline-block; width: 100%; margin-bottom: 15px; }
+        .m-card img { width: 100%; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .serif { font-family: 'Playfair Display', serif; }
+        @media (max-width: 900px) { .masonry-view { column-count: 2; } }
+    </style>
+</head>
+<body>
+    <div class="p-4"><a href="Guggenheim.html" class="btn btn-dark rounded-pill">← Back</a></div>
+    <div class="container-fluid">
+        <h1 class="text-center mb-5 serif">Full Collection</h1>
+        <div id="gallery" class="masonry-view"></div>
+    </div>
+
+    <script>
+        const urls = [
+            "https://www.guggenheim.org/wp-content/uploads/2021/07/installation-srgm-thannhauser-gallery-ph-19-1536x864.jpg","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzGzcpmTNAb00T_XuP7KKjvb_0XtecmsjRWQ&s",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkc8ApqKbRCQOI0FLmoOAAKqoQc1whkKuvNw&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTLW16IZJetrMfr0dtgkt64l7m103xHmyvmg&s",
+            "https://www.dailyartmagazine.com/wp-content/uploads/2023/06/Alexandre_Brun_-_View_of_the_Salon_Carre_at_the_Louvre.jpg","https://c8.alamy.com/comp/PDBK0B/sunset-puppy-by-jeff-koons-museum-collection-guggenheim-museum-bilbao-spain-PDBK0B.jpg",
+            "https://www.guggenheim.org/wp-content/uploads/2016/04/installation-srgm-thannhauser-gallery-exh-ph-10-2048x1152.jpg","https://www.guggenheim.org/wp-content/uploads/2025/04/image001-e1753279408942.jpg",
+            "https://www.guggenheim.org/wp-content/uploads/2025/09/Munter-1983.11_Cropped16x9.jpg","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0uGBdapGdVl9UbYgVv9EVXLN1zSv_L_gMrA&shttps://www.guggenheim.org/wp-content/uploads/2026/03/Carol-Bove-exh_ph044_HorizontalCropped-2048x1111.jpg",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOnINlIX-L2wN9nwYaHDNKk_HSYBwhiUrt0A&s","https://c8.alamy.com/comp/EBJEM4/exhibition-seeing-through-light-with-selections-from-the-guggenheim-EBJEM4.jpg",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXLVqT8UJfeowg1C7cDuUEuCKnqXpY9lOoNA&s","https://cdn.getyourguide.com/image/format=auto,fit=crop,gravity=auto,quality=60,width=400,height=265,dpr=2/tour_img/fc8bfc02c8be34c8bfaa20c0d0807353155ed26e8f80c0593e95d376d9117215.jpg",
+            "https://www.guggenheim.org/wp-content/uploads/2013/01/2015.83_ph_web-1.jpg","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpt05dgkX44mOUK-_tils85T0gbu4tGA5Ofg&s",
+            "https://c8.alamy.com/comp/PDBKGJ/sculpture-%60berenice-and-painting-%60the-renowned-orders-of-the-night-both-by-anselm-kiefer-museum-collection-guggenheim-museum-bilbao-spain-PDBKGJ.jpg","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRe7IestP-c86FpsTFk2dZjN3Outmw83oPtA&s",
+            "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/24/70/04/photo1jpg.jpg?w=900&h=500&s=1","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5pk4wk9l60_n6UDTPR6huTsihykIplQGK1Q&s",
+            "https://ecr8wtj9nf4.exactdn.com/wp-content/uploads/2019/05/P1120606.jpg?strip=all","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEcW25t1gyuBt60vXOZo2n24uXTXYbe12kqw&s",
+            "https://i.guim.co.uk/img/static/sys-images/Guardian/Pix/pictures/2015/5/18/1431958267750/Peggy-Guggenheim-009.jpg?width=465&dpr=1&s=none&crop=none","https://www.guggenheim-venice.it/site/assets/files/3116/kandinsky_upward-pg35.640x0.jpg",
+            "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEilPx-Vuxz_jR1S9xFmh_yr6NJrLPIhDMQuCa3uysF0iD9JNyOp_SNiid-Wi5DNFk1TJ0rWcq26O3RZpmBBHaB49TEzAjQeDnO8xLL-4S98R0Ygc5eM8eyj5B-0qwwvuw9zm41n1IzLA0QF/s1600/IMG_4808.jpg","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZhi67rkrvKbaY09YHBTxbeRO_GN_6DDw3YA&s",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNrnLRJjgCRWKaxZvH3YHpswQl9slb_58mMA&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRH-mVu-Ev0oba0ATjSXDW5AT2JU_lkqgtciA&s",
+            "https://cdn-imgix.headout.com/media/images/92cb2dcbea107ee364a2517b60dbdcaf-13203-venice-peggy-guggenheim-museum-tickets-04.jpg?w=1041.6000000000001&h=651&crop=faces&auto=compress%2Cformat&fit=min","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDyOmKWuIcz0nfe2iMHWTDSosiQ11UvEZfSA&s",
+        ];
+        const container = document.getElementById('gallery');
+        urls.forEach(u => {
+            container.innerHTML += `<div class="m-card"><img src="${u}"></div>`;
+        });
+    </script>
+</body>
+</html>

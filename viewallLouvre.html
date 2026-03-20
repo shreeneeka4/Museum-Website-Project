@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Full Collection | 30 Items</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #fdfcf9; }
+        .masonry-view { column-count: 4; column-gap: 15px; padding: 20px 50px; }
+        .m-card { display: inline-block; width: 100%; margin-bottom: 15px; }
+        .m-card img { width: 100%; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .serif { font-family: 'Playfair Display', serif; }
+        @media (max-width: 900px) { .masonry-view { column-count: 2; } }
+    </style>
+</head>
+<body>
+    <div class="p-4"><a href="louvre.html" class="btn btn-dark rounded-pill">← Back</a></div>
+    <div class="container-fluid">
+        <h1 class="text-center mb-5 serif">Full Collection</h1>
+        <div id="gallery" class="masonry-view"></div>
+    </div>
+
+    <script>
+        const urls = [
+           "https://upload.wikimedia.org/wikipedia/commons/7/75/Great_Sphynx%2C_Louvre_2009.jpg","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCfs1C9UgFlntu6JqeQGBC0GOxBSJfRWq3-g&s",
+           " https://api-www.louvre.fr/sites/default/files/styles/w1680_h323_c1/public/2025-02/le-scribe-accroupi-detail.jpg 1680w","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSySVh4ZwfhKXrEUAlewEikXfEnYpXyfUeiIA&s",
+           "https://www.dailyartmagazine.com/wp-content/uploads/2023/06/Alexandre_Brun_-_View_of_the_Salon_Carre_at_the_Louvre.jpg","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTu0xvvJ-m5dINik8kI55jUxLgBrzWLO4M9Q&s",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJ4Jcgf99og-T1UjlLJgYhTOizUzjYgwttFg&s","https://www.dailyartmagazine.com/wp-content/uploads/2023/06/Alexandre_Brun_-_View_of_the_Salon_Carre_at_the_Louvre.jpg",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6s7xoqhQLAkG_WJ_cvsyozO12khDissH1Ew&s","https://static01.nyt.com/images/2025/01/26/multimedia/24LOUVRE-FASHION-01-tlcp/24LOUVRE-FASHION-01-tlcp-articleLarge.jpg?quality=75&auto=webp&disable=upscale",
+           "https://snippetsofparis.com/wp-content/uploads/2020/12/IMG_9993-louvre-museum-statue-gallery.jpg","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9ACluQif93TyhvweN4R9Hd7kQlzg83ULgzw&s",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXW9iWY93KgF7JqGsuQSonMPFgCvN8OVVBiw&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0uGBdapGdVl9UbYgVv9EVXLN1zSv_L_gMrA&s",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYY1uwBQ4uL_4Oi0jVTBPf7jRa5tfGuM_XSg&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRuVgr-bT9Ueeeq68sbcKWcGKdJsjDfusaIQ&s",
+           "https://bloximages.newyork1.vip.townnews.com/waaytv.com/content/tncms/assets/v3/editorial/0/38/038e3b92-66e9-5972-8261-525165a46751/6796b0e180063.image.jpg?resize=333%2C500","https://static01.nyt.com/images/2019/03/15/arts/15SUSA1/merlin_150732933_86974769-f746-43c6-9340-20f37046a9cb-articleLarge.jpg?quality=75&auto=webp&disable=upscale",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxYTiMs0ikoGxxLspwrv65KOhCJ56z-Er5Fg&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPlnzWF9PmmjK8hgiyaqyWEVGD4m8kaJbkIw&s",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_p_dZkn9UlS09QngMAJPJGbsMwAmiP79vWw&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTa58S3u7otskP13lKHz_TGiH6jPsCmsvwRYQ&s",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKqkAo7yiji9q5WCHtJ934DAX9biAuXPkSew&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_rhQ78wyKDYzQp42gSvYcgMfnxZ8v0DJT-A&s",
+           "https://th-thumbnailer.cdn-si-edu.com/RSEeZia_Kg3OJBRFNItnHVSfW-k=/1026x684/filters:no_upscale()/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer/75/37/753797f4-2cf6-4281-befa-e204277ab9c9/kgf67g.jpg","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJCsIcex8cOQx9PA8V3o1p_lZvY7vng6sVqA&s",
+           "https://images.squarespace-cdn.com/content/v1/5ac530cff2e6b1f8c1cee361/1724897864277-D1OWVIERA1JA5PFCA7IS/5877a43dbb37189737707a32de3bb55b-1500x1001.jpg","https://cdn-imgix.headout.com/media/images/09e598b85f58921597cd9445bd51f597-6aca26cbff8fe9427bd9dd3838827c1c-fd52e98da5a6.jpg?w=1041.6000000000001&h=651&crop=faces&auto=compress%2Cformat&fit=min",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8A3047ZwoWroCknT37Nf5kSIeyMQU5Y7MlA&s","https://www.vacheron-constantin.com/dam/ric-import-ocp/vac/efc0/5f2f/uesvX9ITS3WCbs-VxACATw.jpeg.transform.vachw.jpeg",
+        ];
+        const container = document.getElementById('gallery');
+        urls.forEach(u => {
+            container.innerHTML += `<div class="m-card"><img src="${u}"></div>`;
+        });
+    </script>
+</body>
+</html>

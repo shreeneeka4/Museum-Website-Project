@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Museum | Heritage Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="museum.css">
+</head>
+<body>
+
+    <nav class="navbar px-5 py-3 fixed-top bg-white border-bottom">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+            <a class="navbar-brand fw-bold fs-4 serif" href="#">Metropolitan Museum</a>
+            <div class="search-box">
+                <input type="text" id="collectionSearch" placeholder="Type img1, img2..." class="form-control rounded-pill px-4">
+            </div>
+        </div>
+    </nav>
+
+    <div id="museumHero" class="carousel slide" data-bs-ride="carousel" style="margin-top: 90px;">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/11417/42494/main-image" class="d-block w-100 hero-img">
+            </div>
+        </div>
+    </div>
+
+    <section class="collection-section">
+        <div class="px-5 d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <h2 class="serif fs-3 mb-0">Collections</h2>
+              
+            </div>
+            <a href="viewallmetro.html" class="btn btn-dark btn-sm rounded-pill px-3">View All </a>
+        </div>
+
+        <div class="moving-container">
+            <div class="marquee-row">
+                <div class="marquee-track">
+                    <div class="m-item" id="img1"><img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/547802/1223802/main-image"><div class="m-overlay"><span>img1</span></div></div>
+                    <div class="m-item" id="img2"><img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/12127/2199429/main-image"><div class="m-overlay"><span>img2</span></div></div>
+                    <div class="m-item" id="img3"><img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/435809/794356/main-image"><div class="m-overlay"><span>img3</span></div></div>
+                    <div class="m-item" id="img4"><img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/436532/1671316/main-image"><div class="m-overlay"><span>img4</span></div></div>
+                    <div class="m-item"><img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/320053/1467605/main-image"><div class="m-overlay"><span>img5</span></div></div>
+                    <div class="m-item"><img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/437405/795872/main-image"><div class="m-overlay"><span>img6</span></div></div>
+                    <div class="m-item"><img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/437127/2331256/restricted"><div class="m-overlay"><span>img7</span></div></div>
+                    <div class="m-item"><img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/437881/1476893/main-image"><div class="m-overlay"><span>img8</span></div></div>
+                </div>
+            </div>
+            <div class="marquee-row row-reverse">
+                <div class="marquee-track">
+                    <div class="m-item" id="img5"><img src="https://engage.metmuseum.org/media/xc4fxtnu/helene_pressreleaseimage_email_584x380_041725_v1-jpg-original-300dpi.jpg?width=768&quality=85&v=1dc44d2d645ecc0"><div class="m-overlay"><span>img5</span></div></div>
+                    <div class="m-item" id="img6"><img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/437869/1581016/restricted"><div class="m-overlay"><span>img6</span></div></div>
+                    <div class="m-item" id="img7"><img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/437397/1843832/main-image"><div class="m-overlay"><span>img7</span></div></div>
+                    <div class="m-item" id="img8"><img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/204758/486598/main-image"><div class="m-overlay"><span>img8</span></div></div>
+                    <div class="m-item"><img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/437127/1546147/restricted"><div class="m-overlay"><span>img5</span></div></div>
+                    <div class="m-item"><img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/437869/1581016/restricted"><div class="m-overlay"><span>img6</span></div></div>
+                    <div class="m-item"><img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/248902/541986/main-image"><div class="m-overlay"><span>img7</span></div></div>
+                    <div class="m-item"><img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/437393/795784/main-image"><div class="m-overlay"><span>img8</span></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container-fluid px-5 my-5">
+        <h5 class="serif mb-3">Virtual Visit</h5>
+        <div class="virtual-box">
+            <img src="https://cdn.sanity.io/images/cctd4ker/production/cca3f8a98beb107f9c647bb946bbbe3b6740b6ed-3200x1800.jpg?w=1920&q=75&fit=clip&auto=format" class="virtual-img">
+            <div class="virtual-overlay">
+                <span class="v-badge"> VIRTUAL TOUR</span>
+                <h1 class="serif display-4">The Metropolitan Museum</h1>
+                <a href="https://www.google.com/maps/place/The+Metropolitan+Museum+of+Art/@40.7795347,-73.9636902,2a,75y,299.89h,90.11t/data=!3m7!1e1!3m5!1s-AXjw7J0D9f3qxNxAI8D0w!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-0.11253999999999564%26panoid%3D-AXjw7J0D9f3qxNxAI8D0w%26yaw%3D299.88745!7i5632!8i2816!4m14!1m7!3m6!1s0x89c25896f660c26f:0x3b2fa4f4b6c6a1fa!2sThe+Metropolitan+Museum+of+Art!8m2!3d40.7794366!4d-73.963244!16zL20vMDljN2I!3m5!1s0x89c25896f660c26f:0x3b2fa4f4b6c6a1fa!8m2!3d40.7794366!4d-73.963244!16zL20vMDljN2I?entry=ttu&g_ep=EgoyMDI2MDMxNS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="explore-btn">
+                    EXPLORE INSIDE ↗️
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="container px-5 mb-5">
+        <div class="plan-card border d-flex">
+            <div class="p-4 flex-grow-1">
+                <h2 class="serif mb-4">Plan Your Visit</h2>
+                <p class="mb-1">1000 Fifth Avenue, New York, NY 10028</p>
+                <p class="mb-1">Sun-tue (10 am–5 pm)<br> thu-sat (10 am–9 pm)</p>
+                <p class="mb-0">Adults - $30</p>
+            </div>
+            <div class="plan-img-side">
+                <img src="https://cdn.sanity.io/images/cctd4ker/production/a97328424e9bf4e45f815c772bf08f26985f79f6-5121x1707.png?w=3840&q=75&auto=format">
+            </div>
+        </div>
+    </section>
+
+    <script src="museum-script.js"></script>
+</body>
+</html>

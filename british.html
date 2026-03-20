@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Museum | Heritage Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="museum.css">
+</head>
+<body>
+
+    <nav class="navbar px-5 py-3 fixed-top bg-white border-bottom">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+            <a class="navbar-brand fw-bold fs-4 serif" href="#">British Museum</a>
+            <div class="search-box">
+                <input type="text" id="collectionSearch" placeholder="Type img1, img2..." class="form-control rounded-pill px-4">
+            </div>
+        </div>
+    </nav>
+
+    <div id="museumHero" class="carousel slide" data-bs-ride="carousel" style="margin-top: 90px;">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://cdn.pixabay.com/photo/2014/11/25/12/24/natural-history-museum-545186_1280.jpg" class="d-block w-100 hero-img">
+            </div>
+        </div>
+    </div>
+
+    <section class="collection-section">
+        <div class="px-5 d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <h2 class="serif fs-3 mb-0">Collections</h2>
+              
+            </div>
+            <a href="viewall.html" class="btn btn-dark btn-sm rounded-pill px-3">View All </a>
+        </div>
+
+        <div class="moving-container">
+            <div class="marquee-row">
+                <div class="marquee-track">
+                    <div class="m-item" id="img1"><img src="https://cdn.pixabay.com/photo/2016/09/10/17/18/christmas-background-1659717_1280.jpg"><div class="m-overlay"><span>img1</span></div></div>
+                    <div class="m-item" id="img2"><img src="https://cdn.pixabay.com/photo/2020/05/09/07/59/cassettes-5148645_1280.jpg"><div class="m-overlay"><span>img2</span></div></div>
+                    <div class="m-item" id="img3"><img src="https://cdn.pixabay.com/photo/2016/08/15/16/48/vinyl-1595847_1280.jpg"><div class="m-overlay"><span>img3</span></div></div>
+                    <div class="m-item" id="img4"><img src="https://cdn.pixabay.com/photo/2017/08/07/03/22/books-2599241_1280.jpg"><div class="m-overlay"><span>img4</span></div></div>
+                    <div class="m-item"><img src="https://cdn.pixabay.com/photo/2016/04/06/17/20/ammonites-1312298_1280.jpg"><div class="m-overlay"><span>img1</span></div></div>
+                    <div class="m-item"><img src="https://cdn.pixabay.com/photo/2015/10/21/23/38/fossil-1000575_1280.jpg"><div class="m-overlay"><span>img2</span></div></div>
+                    <div class="m-item"><img src="https://cdn.pixabay.com/photo/2014/12/08/14/23/pocket-watch-560937_1280.jpg"><div class="m-overlay"><span>img3</span></div></div>
+                    <div class="m-item"><img src="https://cdn.pixabay.com/photo/2015/10/27/12/26/pipes-1008898_1280.jpg"><div class="m-overlay"><span>img4</span></div></div>
+                </div>
+            </div>
+            <div class="marquee-row row-reverse">
+                <div class="marquee-track">
+                    <div class="m-item" id="img5"><img src="https://cdn.pixabay.com/photo/2019/05/05/18/58/girl-4181395_1280.jpg"><div class="m-overlay"><span>img5</span></div></div>
+                    <div class="m-item" id="img6"><img src="https://cdn.pixabay.com/photo/2023/10/24/02/49/bike-8337261_1280.jpg"><div class="m-overlay"><span>img6</span></div></div>
+                    <div class="m-item" id="img7"><img src="https://cdn.pixabay.com/photo/2016/09/02/18/40/sandburg-1639999_1280.jpg"><div class="m-overlay"><span>img7</span></div></div>
+                    <div class="m-item" id="img8"><img src="https://th.bing.com/th/id/OIP.E3Y8tNIOmUkihMOlH_uZ6QHaDt?w=345&h=175&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"><div class="m-overlay"><span>img8</span></div></div>
+                    <div class="m-item"><img src="https://cdn.pixabay.com/photo/2016/03/27/19/38/knight-1283910_1280.jpg"><div class="m-overlay"><span>img5</span></div></div>
+                    <div class="m-item"><img src="https://cdn.pixabay.com/photo/2020/09/03/16/39/shell-5541859_1280.jpg"><div class="m-overlay"><span>img6</span></div></div>
+                    <div class="m-item"><img src="https://cdn.pixabay.com/photo/2020/09/01/04/58/sculpture-5534205_1280.jpg"><div class="m-overlay"><span>img7</span></div></div>
+                    <div class="m-item"><img src="https://cdn.pixabay.com/photo/2018/05/13/16/19/saxophone-3397023_1280.jpg"><div class="m-overlay"><span>img8</span></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container-fluid px-5 my-5">
+        <h5 class="serif mb-3">Virtual Visit</h5>
+        <div class="virtual-box">
+            <img src="https://cdn.pixabay.com/photo/2014/09/23/23/25/museum-458322_1280.jpg" class="virtual-img">
+            <div class="virtual-overlay">
+                <span class="v-badge">👁 VIRTUAL TOUR</span>
+                <h1 class="serif display-4">The British Museum</h1>
+                <a href="https://www.google.com/maps/@51.5192048,-0.1274951,2a,75y,172.87h,89.26t/data=!3m6!1e1!3m4!1s-u_E8E6z8v7Vf-j_7U7uXw!2e0!7i13312!8i6656" target="_blank" class="explore-btn">
+                    EXPLORE INSIDE ↗
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="container px-5 mb-5">
+        <div class="plan-card border d-flex">
+            <div class="p-4 flex-grow-1">
+                <h2 class="serif mb-4">Plan Your Visit</h2>
+                <p class="mb-1">Janpath, New Delhi - 110011</p>
+                <p class="mb-1">Tue-Sun (10:00 AM - 6:00 PM)</p>
+                <p class="mb-0">Adults ₹20 | Foreigners ₹500</p>
+            </div>
+            <div class="plan-img-side">
+                <img src="https://cdn.pixabay.com/photo/2013/07/23/23/24/victoria-166492_1280.jpg">
+            </div>
+        </div>
+    </section>
+
+    <script src="museum-script.js"></script>
+</body>
+</html>

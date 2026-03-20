@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Full Collection | 30 Items</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #fdfcf9; }
+        .masonry-view { column-count: 4; column-gap: 15px; padding: 20px 50px; }
+        .m-card { display: inline-block; width: 100%; margin-bottom: 15px; }
+        .m-card img { width: 100%; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .serif { font-family: 'Playfair Display', serif; }
+        @media (max-width: 900px) { .masonry-view { column-count: 2; } }
+    </style>
+</head>
+<body>
+    <div class="p-4"><a href="rijksmuseum.html" class="btn btn-dark rounded-pill">← Back</a></div>
+    <div class="container-fluid">
+        <h1 class="text-center mb-5 serif">Full Collection</h1>
+        <div id="gallery" class="masonry-view"></div>
+    </div>
+
+    <script>
+        const urls = [
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT57jbXm-fFhAep7BLUW5Eckd8-rwRsH4JyOA&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcx6Z-w7jPiFWI6VP5qmyd2iyhjv_qm3W16A&s",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrSuKZ6-yPDmL5KtpIWQE8sbFKfzaJ0AKP8A&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTe0SiuqEIwt9RlJfmWE5JtcysWaI2RMc7IbA&s",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxWNdbOwf5hLkoAIHnhtQBJVwtitVh7v7HTQ&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTC5d8BuRJefJcpVHolU2D-PYQeCsrGiaqxyw&s",
+            "https://c8.alamy.com/comp/2RXMHK5/amsterdam-pieter-bruegels-tower-of-babel-during-a-viewing-in-the-rijksmuseum-where-more-than-ninety-works-of-art-from-the-collection-of-museum-boijmans-van-beuningen-in-rotterdam-are-exhibited-museum-boijmans-van-beuningen-has-been-closed-to-the-public-since-2019-due-to-a-large-scale-renovation-anp-eva-plevier-netherlands-out-belgium-out-2RXMHK5.jpg","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThEFPdL9AI8G4_VjYYh7jsmVPqlCiZT0qwcg&s",
+            "https://c8.alamy.com/comp/2YARBPC/rijksmuseum-museum-one-of-the-best-in-europe-with-collection-of-holland-treasures-here-is-a-violin-made-of-porcelain-2YARBPC.jpg","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQc0Nxd-hH0d-MzXdeCQu9M45CO9DTUJZf0yw&s",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQlufCufbfFfMlg0gSGyBOu5Lu_YWgHGJ6aA&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiGVOOPvJz0Ywa03Mi2rFEusa1cj-wxsBZOw&s",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRR8UTR3gRBtySIbLBVJWE3t1LRxQ-eqILvA&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOCv0pOJUSJfdS_PIJMXXPFC_2T2NK0o1IDQ&s",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxUfD07ZuL9z2EEwlPOwI32UtSjWaYwKKzgg&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTI9LFAOyu3mlEot0gTT_bzd1JxZb86Dijkuw&s",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS59K7xxFZURhysmBYC8RSHpWV9uFL_ErRYqA&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyqEAEVT3HylpP6S-IPysoszWYQ6crw7Wp0w&s",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScC6Fr96UGb0w1buY9r6hg1mjHJhaP_PKS9w&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvfO-94Qlth_GhCTsNKGi9sJ8ox2SE8hd4Xw&s",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUn5s6QviI6N8SSFujYdJishTGeIlteOpUYQ&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgTI7QUZq121zfiY6ozowWLOlpU0I2SC-HsQ&s",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRI6-v46RSE8ZLsz3aKCc_pT37XmBE9uF9lBg&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSG_Xf5F0hiC0F7ZTAo7pfkL-dDdVOwucpSKQ&s",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQirMOcL9HyZLcbEaQar0Tei2Erdg7SM5XQtQ&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmMoK1YX6p1ia307CEtqRCXUy0QQeSU3xRdw&s",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGQum9wTC0RmC0c4JgYq5Dw24gJjurTtVgFQ&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_dQ3R_VzYSFvs_zdtuXU45G-Y7EuH2OzDcw&s",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4rH80YYzRq1AxNJzc56ikKDEieDwGOyScVw&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNpovTzPCciIgEWc5m9KU1gJS6M35HaRx9xA&s",
+        ];
+        const container = document.getElementById('gallery');
+        urls.forEach(u => {
+            container.innerHTML += `<div class="m-card"><img src="${u}"></div>`;
+        });
+    </script>
+</body>
+</html>

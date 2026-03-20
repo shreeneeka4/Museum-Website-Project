@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Full Collection | 30 Items</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #fdfcf9; }
+        .masonry-view { column-count: 4; column-gap: 15px; padding: 20px 50px; }
+        .m-card { display: inline-block; width: 100%; margin-bottom: 15px; }
+        .m-card img { width: 100%; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .serif { font-family: 'Playfair Display', serif; }
+        @media (max-width: 900px) { .masonry-view { column-count: 2; } }
+    </style>
+</head>
+<body>
+    <div class="p-4"><a href="louvre.html" class="btn btn-dark rounded-pill">← Back</a></div>
+    <div class="container-fluid">
+        <h1 class="text-center mb-5 serif">Full Collection</h1>
+        <div id="gallery" class="masonry-view"></div>
+    </div>
+
+    <script>
+        const urls = [
+           "https://www.theflorentine.net/wp-content/uploads/2025/05/Mostra-Settecento-Uffizi-Florence-and-Europe-2-2-1920x1280.jpg","https://media-cdn.tripadvisor.com/media/attractions-splice-spp-720x480/15/d3/ab/73.jpg",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuNxU6X49_upPgbPftJbqaazqG_wRW3xLJMA&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9Dp78A3GYSnQFE_FMPip617AFs-oaIg5zUA&s",
+           "https://www.sightseeing-experience.com/magazine/wp-content/uploads/2025/09/AdobeStock_373540504_Editorial_Use_Only-1024x666.jpeg","https://www.datocms-assets.com/103094/1748422222-mostra-settecento-uffizi-8.jpg?auto=format%2Ccompress",
+           "https://thumbs.dreamstime.com/b/uffizi-gallery-florence-museum-statue-cosimo-de-medici-italy-39035121.jpg","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQouQA7ZVh11Yo4PTr-ICtnxX9VTZRDVI_LfQ&s",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHi0SCy2uBSIG-R9JKRDbTJr_MbdiGN75H5g&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThxbmZZ9NsdsHwxdP9vqgL348V8pDhmUpPnQ&s",
+           "https://www.datocms-assets.com/103094/1737363491-022_camera_della_regina.jpg?auto=format%2Ccompress&cs=srgb&fit=crop&h=926&w=780","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBdKtkjXkoiNDD_uEXXo_BYki599nUBCaqDg&s",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAAveAxNoX5VlqOnPVvD9oo6_ATE0xU-2Jwg&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8T2drLQAIfJFs2_ocLj_c5divjsNjg6zoEg&s",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7ukKROM6FUwbvKUeNImldJFdSymQEwcSmZQ&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMEkk-SGVwvDhRcs-TCEv7T0meu6prDqu5JQ&s",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeHWDdPvptlsdidRca-KI-ohL1s75v76cNJA&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-KxwFSdWruYcO4DnAoZ-qGGoCiSVEjVsQgQ&s",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSk3Qyssoj4jm4rEKF0E9GhjUX0A4BokD1LCw&s","https://cdn-imgix.headout.com/tour/13876/TOUR-IMAGE/c3b81939-7f20-4bcb-865d-f9477c7be171-7599-florence-skip-the-line---accademia-and-uffizi-galleries-with-audio-guide-03.jpg??fm=pjpg&auto=compress&w=1200&crop=faces&fit=min",
+           "https://www.worldvirtualtours.online/wp-content/uploads/2025/05/001-Uffizi-1024x576.jpg","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQT7uhbXkser0ZKwtntXLNvoFM_gfsDw-_5eQ&s",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiftlatURoEiqVZoBdzR1kwl_I50Lnrv_NDw&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHE4JUrpgklQjhBJP-KmwB-meyBIrmr5Dazw&s",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkYlBO_AQHpRxszKVQSUjOgF1FBRiwh22h2g&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVQrIDK_0tB7ml_Ljdwhzl8KlrP3dGxMRgbg&s",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1OK358ICc4xZmKBxkzg412NEH_yni6mGsPA&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFve7iCvcxEUrDcgOxRNMVpqs6bekhElaqrA&s",
+           "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-Vs3ot99bzwhtFmaJ8k3MCj43EfJZuvN7Ug&s","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZKOFLsYA9V3DCHVdGXFbZXYwfPNHZnvCb-Q&s",
+        ];
+        const container = document.getElementById('gallery');
+        urls.forEach(u => {
+            container.innerHTML += `<div class="m-card"><img src="${u}"></div>`;
+        });
+    </script>
+</body>
+</html>
